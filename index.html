@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le Père Noël descend l’escalier — Jacques Prévert</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at bottom, #0f1a30 0%, #1a0e1e 100%);
+      font-family: 'Georgia', serif;
+      color: #e6dcd0;
+      padding: 20px;
+    }
+    .poem-container {
+      max-width: 600px;
+      text-align: center;
+      line-height: 1.8;
+      font-size: 20px;
+      position: relative;
+    }
+    h1 {
+      font-size: 28px;
+      margin-bottom: 30px;
+      letter-spacing: 1px;
+      color: #ffe0b2;
+    }
+    p {
+      margin: 15px 0;
+    }
+    .author {
+      margin-top: 40px;
+      font-style: italic;
+      opacity: 0.8;
+      font-size: 18px;
+      border-top: 1px solid rgba(230, 220, 208, 0.3);
+      padding-top: 20px;
+    }
+    /* Лёгкий эффект «снега» ради уюта */
+    .snowflake {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 12px;
+      height: 12px;
+      background: rgba(255,255,255,0.4);
+      border-radius: 50%;
+      animation: fall linear infinite;
+      pointer-events: none;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Можно добавить сколько угодно снежинок, они просто украшают -->
+  <div class="snowflake" style="animation-duration: 8s; left: 5%;"></div>
+  <div class="snowflake" style="animation-duration: 12s; left: 25%; animation-delay: -2s;"></div>
+  <div class="snowflake" style="animation-duration: 10s; left: 70%; animation-delay: -4s;"></div>
+
+  <div class="poem-container">
+    <h1>Le Père Noël descend l’escalier</h1>
+    <p>
+      Le Père Noël descend l’escalier très doucement,<br>
+      Pour ne pas réveiller les enfants qui dorment.
+    </p>
+    <p>
+      Il pose sous le sapin des cadeaux tout doux,<br>
+      Des jouets silencieux et des livres tout neufs.
+    </p>
+    <p>
+      Puis il sourit dans l’ombre, et sans faire de bruit,<br>
+      Il remonte vers le toit, vers la nuit et les étoiles.
+    </p>
+    <p>
+      Parce que la magie, c’est aussi ça :<br>
+      Un secret partagé, sans jamais le dire à voix haute.
+    </p>
+    <p class="author">— Jacques Prévert</p>
+  </div>
+</body>
+</html>
