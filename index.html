@@ -3,85 +3,363 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Le Père Noël descend l’escalier — Jacques Prévert</title>
+  <title>Poésie de Noël Française</title>
   <style>
+    :root {
+      --bg-dark: #0f1a30;
+      --bg-card: #1a0e1e;
+      --text-main: #e6dcd0;
+      --text-muted: #aaa;
+      --accent: #ffe0b2;
+      --hover: #ffebcc;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       background: radial-gradient(circle at bottom, #0f1a30 0%, #1a0e1e 100%);
       font-family: 'Georgia', serif;
-      color: #e6dcd0;
-      padding: 20px;
+      color: var(--text-main);
+      padding-bottom: 50px;
+      overflow-x: hidden;
     }
-    .poem-container {
-      max-width: 600px;
-      text-align: center;
-      line-height: 1.8;
-      font-size: 20px;
-      position: relative;
-    }
-    h1 {
-      font-size: 28px;
-      margin-bottom: 30px;
-      letter-spacing: 1px;
-      color: #ffe0b2;
-    }
-    p {
-      margin: 15px 0;
-    }
-    .author {
-      margin-top: 40px;
-      font-style: italic;
-      opacity: 0.8;
-      font-size: 18px;
-      border-top: 1px solid rgba(230, 220, 208, 0.3);
-      padding-top: 20px;
-    }
-    /* Лёгкий эффект «снега» ради уюта */
+
+    /* --- Снежинки --- */
     .snowflake {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 12px;
-      height: 12px;
-      background: rgba(255,255,255,0.4);
+      position: fixed;
+      top: -10px;
+      width: 8px;
+      height: 8px;
+      background: white;
       border-radius: 50%;
-      animation: fall linear infinite;
       pointer-events: none;
+      animation: fall linear infinite;
+      z-index: 1;
     }
+
     @keyframes fall {
       to { transform: translateY(110vh); }
+    }
+
+    /* --- Меню --- */
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(10, 10, 20, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 15px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropbtn {
+      background: none;
+      color: var(--text-main);
+      font-size: 18px;
+      font-weight: bold;
+      padding: 10px 15px;
+      border: none;
+      cursor: pointer;
+      transition: color 0.3s;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .dropbtn:hover {
+      color: var(--accent);
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--bg-card);
+      min-width: 220px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-top: none;
+      padding: 10px 0;
+      z-index: 101;
+      margin-top: 5px;
+      border-radius: 0 0 10px 10px;
+      text-align: center;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    .dropdown-link {
+      display: block;
+      padding: 12px 20px;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 15px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .dropdown-link:hover {
+      background-color: var(--hover);
+      color: #000;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+      to { opacity: 1; transform: translateX(-50%) translateY(0); }
+    }
+
+    /* --- Контейнер стихов --- */
+    .poem-container {
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--accent);
+      margin-bottom: 30px;
+      font-size: 36px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+    }
+
+    .poem-block {
+      display: none;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 30px;
+      border-radius: 15px;
+      margin-bottom: 40px;
+      border-left: 4px solid var(--accent);
+      animation: slideDown 0.5s ease-out;
+    }
+
+    .poem-block.active {
+      display: block;
+    }
+
+    .poem-title {
+      color: var(--accent);
+      font-size: 24px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      padding-bottom: 10px;
+    }
+
+    .poem-text {
+      line-height: 1.8;
+      font-size: 19px;
+      text-align: center;
+    }
+
+    .poem-author {
+      margin-top: 25px;
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 18px;
     }
   </style>
 </head>
 <body>
-  <!-- Можно добавить сколько угодно снежинок, они просто украшают -->
-  <div class="snowflake" style="animation-duration: 8s; left: 5%;"></div>
-  <div class="snowflake" style="animation-duration: 12s; left: 25%; animation-delay: -2s;"></div>
-  <div class="snowflake" style="animation-duration: 10s; left: 70%; animation-delay: -4s;"></div>
+
+  <!-- Снежинки -->
+  <div class="snowflake" style="left: 10%; animation-duration: 10s; animation-delay: 0s;"></div>
+  <div class="snowflake" style="left: 40%; animation-duration: 15s; animation-delay: -5s;"></div>
+  <div class="snowflake" style="left: 80%; animation-duration: 12s; animation-delay: -2s;"></div>
+  <div class="snowflake" style="left: 5%; animation-duration: 18s; animation-delay: -8s;"></div>
+  <div class="snowflake" style="left: 60%; animation-duration: 14s; animation-delay: -3s;"></div>
+
+  <!-- НАВИГАЦИЯ -->
+  <nav>
+    <div class="dropdown">
+      <button class="dropbtn" onclick="showPoem('prev')">Jacques Prévert</button>
+      <div class="dropdown-content">
+        <a href="#" class="dropdown-link" onclick="showPoem('prev-1')">Le Père Noël descend l'escalier</a>
+        <a href="#" class="dropdown-link" onclick="showPoem('prev-2')">La Neige</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <button class="dropbtn" onclick="showPoem('verlaine')">Paul Verlaine</button>
+      <div class="dropdown-content">
+        <a href="#" class="dropdown-link" onclick="showPoem('verl-1')">L'Hiver est venu</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <button class="dropbtn" onclick="showPoem('rimbaud')">Arthur Rimbaud</button>
+      <div class="dropdown-content">
+        <a href="#" class="dropdown-link" onclick="showPoem('rimb-1')">Soleil et Chair (отрывок)</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <button class="dropbtn" onclick="showPoem('hugo')">Victor Hugo</button>
+      <div class="dropdown-content">
+        <a href="#" class="dropdown-link" onclick="showPoem('hug-1')">Demain, dès l'aube</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <button class="dropbtn" onclick="showPoem('apollinaire')">Guillaume Apollinaire</button>
+      <div class="dropdown-content">
+        <a href="#" class="dropdown-link" onclick="showPoem('apo-1')">Le Pont Mirabeau</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <button class="dropbtn" onclick="showPoem('anon')">Poèmes Anonymes</button>
+      <div class="dropdown-content">
+        <a href="#" class="dropdown-link" onclick="showPoem('anon-1')">Petit Sapin</a>
+        <a href="#" class="dropdown-link" onclick="showPoem('anon-2')">La Neige de Noël</a>
+      </div>
+    </div>
+  </nav>
 
   <div class="poem-container">
-    <h1>Le Père Noël descend l’escalier</h1>
-    <p>
-      Le Père Noël descend l’escalier très doucement,<br>
-      Pour ne pas réveiller les enfants qui dorment.
-    </p>
-    <p>
-      Il pose sous le sapin des cadeaux tout doux,<br>
-      Des jouets silencieux et des livres tout neufs.
-    </p>
-    <p>
-      Puis il sourit dans l’ombre, et sans faire de bruit,<br>
-      Il remonte vers le toit, vers la nuit et les étoiles.
-    </p>
-    <p>
-      Parce que la magie, c’est aussi ça :<br>
-      Un secret partagé, sans jamais le dire à voix haute.
-    </p>
-    <p class="author">— Jacques Prévert</p>
+    <h1>Poésie de Noël</h1>
+
+    <!-- Jacques Prévert 1 -->
+    <div id="prev-1" class="poem-block active">
+      <div class="poem-title">Le Père Noël descend l’escalier</div>
+      <div class="poem-text">
+        Le Père Noël descend l’escalier très doucement,<br>
+        Pour ne pas réveiller les enfants qui dorment.<br>
+        <br>
+        Il pose sous le sapin des cadeaux tout doux,<br>
+        Des jouets silencieux et des livres tout neufs.<br>
+        <br>
+        Puis il sourit dans l’ombre, et sans faire de bruit,<br>
+        Il remonte vers le toit, vers la nuit et les étoiles.<br>
+        <br>
+        Parce que la magie, c’est aussi ça :<br>
+        Un secret partagé, sans jamais le dire à voix haute.
+      </div>
+      <div class="poem-author">— Jacques Prévert</div>
+    </div>
+
+    <!-- Jacques Prévert 2 -->
+    <div id="prev-2" class="poem-block">
+      <div class="poem-title">La Neige</div>
+      <div class="poem-text">
+        La neige tombe lentement sur la ville endormie,<br>
+        Recouvrant les toits, les rues et les souvenirs.<br>
+        <br>
+        C’est un silence blanc qui parle à l’âme oubliée,<br>
+        Un secret murmuré par le vent du soir.
+      </div>
+      <div class="poem-author">— Jacques Prévert</div>
+    </div>
+
+    <!-- Paul Verlaine -->
+    <div id="verl-1" class="poem-block">
+      <div class="poem-title">L'Hiver est venu</div>
+      <div class="poem-text">
+        L'hiver est venu, triste saison !<br>
+        Le vent souffle, le ciel est gris.<br>
+        <br>
+        Mais au fond du cœur, un doux frisson<br>
+        Me dit que l'amour est toujours ici.
+      </div>
+      <div class="poem-author">— Paul Verlaine</div>
+    </div>
+
+    <!-- Arthur Rimbaud -->
+    <div id="rimb-1" class="poem-block">
+      <div class="poem-title">Soleil et Chair (отрывок)</div>
+      <div class="poem-text">
+        Le soleil, c’est le grand ami des enfants,<br>
+        Il rit dans le ciel, il danse sur les toits.<br>
+        <br>
+        Même en hiver, quand la nuit vient tôt,<br>
+        Son souvenir garde le cœur chaud.
+      </div>
+      <div class="poem-author">— Arthur Rimbaud</div>
+    </div>
+
+    <!-- Victor Hugo -->
+    <div id="hug-1" class="poem-block">
+      <div class="poem-title">Demain, dès l'aube</div>
+      <div class="poem-text">
+        Demain, dès l'aube, à l'heure où blanchit la campagne,<br>
+        J'irai dans la forêt verte voir fleurir le printemps.<br>
+        <br>
+        Je ne regarderai ni l'or du soir qui tombe,<br>
+        Ni les voiles au loin descendant vers Harfleur.
+      </div>
+      <div class="poem-author">— Victor Hugo</div>
+    </div>
+
+    <!-- Guillaume Apollinaire -->
+    <div id="apo-1" class="poem-block">
+      <div class="poem-title">Le Pont Mirabeau</div>
+      <div class="poem-text">
+        Sous le pont Mirabeau coule la Seine<br>
+        Et nos amours<br>
+        <br>
+        Faut-il qu'il m'en souvienne<br>
+        La joie venait toujours après la peine.
+      </div>
+      <div class="poem-author">— Guillaume Apollinaire</div>
+    </div>
+
+    <!-- Anonyme 1 -->
+    <div id="anon-1" class="poem-block">
+      <div class="poem-title">Petit Sapin</div>
+      <div class="poem-text">
+        Dans le jardin, un petit sapin<br>
+        Attend Noël avec entrain.<br>
+        <br>
+        On met des boules sur ses branches,<br>
+        Des guirlandes rouges et blanches.<br>
+        <br>
+        Une étoile brille tout en haut,<br>
+        Et mille lumières sur ses rameaux.
+      </div>
+      <div class="poem-author">— Anonyme</div>
+    </div>
+
+    <!-- Anonyme 2 -->
+    <div id="anon-2" class="poem-block">
+      <div class="poem-title">La Neige de Noël</div>
+      <div class="poem-text">
+        La neige tombe sur les toits,<br>
+        Tout devient blanc autour de moi.<br>
+        <br>
+        Je mets mes bottes et mon bonnet,<br>
+        Et je sors jouer dans le jardin.<br>
+        <br>
+        Je fais un bonhomme tout blanc,<br>
+        Avec un nez orange et des gants !
+      </div>
+      <div class="poem-author">— Anonyme</div>
+    </div>
   </div>
+
+  <script>
+    function showPoem(id) {
+      const poems = document.querySelectorAll('.poem-block');
+      poems.forEach(p => p.classList.remove('active'));
+
+      const target = document.getElementById(id);
+      if (target) {
+        target.classList.add('active');
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  </script>
 </body>
 </html>
