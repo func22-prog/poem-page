@@ -6,7 +6,6 @@
   <title>Poésie de Noël Française</title>
   <style>
     :root {
-      --bg-dark: #0f1a30;
       --bg-card: #1a0e1e;
       --text-main: #e6dcd0;
       --text-muted: #aaa;
@@ -20,11 +19,11 @@
       background: radial-gradient(circle at bottom, #0f1a30 0%, #1a0e1e 100%);
       font-family: 'Georgia', serif;
       color: var(--text-main);
-      padding-bottom: 50px;
+      padding-bottom: 60px;
       overflow-x: hidden;
     }
 
-    /* --- Снежинки --- */
+    /* Снежинки */
     .snowflake {
       position: fixed;
       top: -10px;
@@ -41,7 +40,7 @@
       to { transform: translateY(110vh); }
     }
 
-    /* --- Меню --- */
+    /* Меню */
     nav {
       position: sticky;
       top: 0;
@@ -56,28 +55,23 @@
       flex-wrap: wrap;
     }
 
-    .dropdown {
-      position: relative;
-      display: inline-block;
-    }
+    .dropdown { position: relative; display: inline-block; }
 
     .dropbtn {
       background: none;
       color: var(--text-main);
-      font-size: 18px;
+      font-size: 17px;
       font-weight: bold;
       padding: 10px 15px;
       border: none;
       cursor: pointer;
       transition: color 0.3s;
-      text-decoration: none;
       text-transform: uppercase;
       letter-spacing: 1px;
+      font-family: 'Georgia', serif;
     }
 
-    .dropbtn:hover {
-      color: var(--accent);
-    }
+    .dropbtn:hover, .dropbtn.active { color: var(--accent); }
 
     .dropdown-content {
       display: none;
@@ -86,10 +80,9 @@
       left: 50%;
       transform: translateX(-50%);
       background-color: var(--bg-card);
-      min-width: 220px;
+      min-width: 240px;
       box-shadow: 0 10px 30px rgba(0,0,0,0.5);
       border: 1px solid rgba(255,255,255,0.1);
-      border-top: none;
       padding: 10px 0;
       z-index: 101;
       margin-top: 5px;
@@ -97,9 +90,14 @@
       text-align: center;
     }
 
-    .dropdown:hover .dropdown-content {
+    .dropdown.open .dropdown-content {
       display: block;
-      animation: fadeIn 0.3s ease-out;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+      to { opacity: 1; transform: translateX(-50%) translateY(0); }
     }
 
     .dropdown-link {
@@ -116,12 +114,7 @@
       color: #000;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateX(-50%) translateY(-10px); }
-      to { opacity: 1; transform: translateX(-50%) translateY(0); }
-    }
-
-    /* --- Контейнер стихов --- */
+    /* Стихи */
     .poem-container {
       max-width: 700px;
       margin: 40px auto;
@@ -132,7 +125,7 @@
       text-align: center;
       color: var(--accent);
       margin-bottom: 30px;
-      font-size: 36px;
+      font-size: 34px;
       text-transform: uppercase;
       letter-spacing: 3px;
     }
@@ -144,11 +137,13 @@
       border-radius: 15px;
       margin-bottom: 40px;
       border-left: 4px solid var(--accent);
-      animation: slideDown 0.5s ease-out;
     }
 
-    .poem-block.active {
-      display: block;
+    .poem-block.active { display: block; animation: slideDown 0.5s ease-out; }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-15px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .poem-title {
@@ -163,6 +158,7 @@
       line-height: 1.8;
       font-size: 19px;
       text-align: center;
+      white-space: pre-line;
     }
 
     .poem-author {
@@ -170,61 +166,89 @@
       font-style: italic;
       color: var(--text-muted);
       font-size: 18px;
+      text-align: right;
     }
   </style>
 </head>
 <body>
 
-  <!-- Снежинки -->
-  <div class="snowflake" style="left: 10%; animation-duration: 10s; animation-delay: 0s;"></div>
+  <div class="snowflake" style="left: 10%; animation-duration: 10s;"></div>
   <div class="snowflake" style="left: 40%; animation-duration: 15s; animation-delay: -5s;"></div>
   <div class="snowflake" style="left: 80%; animation-duration: 12s; animation-delay: -2s;"></div>
   <div class="snowflake" style="left: 5%; animation-duration: 18s; animation-delay: -8s;"></div>
   <div class="snowflake" style="left: 60%; animation-duration: 14s; animation-delay: -3s;"></div>
+  <div class="snowflake" style="left: 92%; animation-duration: 16s; animation-delay: -10s;"></div>
 
-  <!-- НАВИГАЦИЯ -->
-  <nav>
+  <nav id="menu">
     <div class="dropdown">
-      <button class="dropbtn" onclick="showPoem('prev')">Jacques Prévert</button>
+      <button class="dropbtn">Jacques Prévert</button>
       <div class="dropdown-content">
-        <a href="#" class="dropdown-link" onclick="showPoem('prev-1')">Le Père Noël descend l'escalier</a>
-        <a href="#" class="dropdown-link" onclick="showPoem('prev-2')">La Neige</a>
+        <a href="#" class="dropdown-link" onclick="showPoem('prev-1'); return false;">Le Père Noël descend l'escalier</a>
+        <a href="#" class="dropdown-link" onclick="showPoem('prev-2'); return false;">Les Feuilles mortes (отрывок)</a>
+        <a href="#" class="dropdown-link" onclick="showPoem('prev-3'); return false;">Le Chat</a>
       </div>
     </div>
 
     <div class="dropdown">
-      <button class="dropbtn" onclick="showPoem('verlaine')">Paul Verlaine</button>
+      <button class="dropbtn">Paul Verlaine</button>
       <div class="dropdown-content">
-        <a href="#" class="dropdown-link" onclick="showPoem('verl-1')">L'Hiver est venu</a>
+        <a href="#" class="dropdown-link" onclick="showPoem('verl-1'); return false;">Chanson d'automne</a>
+        <a href="#" class="dropdown-link" onclick="showPoem('verl-2'); return false;">Il pleure dans mon cœur</a>
+        <a href="#" class="dropdown-link" onclick="showPoem('verl-3'); return false;">Le ciel est, par-dessus le toit</a>
+        <a href="#" class="dropdown-link" onclick="showPoem('verl-4'); return false;">La lune blanche</a>
+        <a href="#" class="dropdown-link" onclick="showPoem('verl-5'); return false;">Green</a>
+        <a href="#" class="dropdown-link" onclick="showPoem('verl-6'); return false;">Clair de lune</a>
       </div>
     </div>
 
     <div class="dropdown">
-      <button class="dropbtn" onclick="showPoem('rimbaud')">Arthur Rimbaud</button>
+      <button class="dropbtn">Charles Baudelaire</button>
       <div class="dropdown-content">
-        <a href="#" class="dropdown-link" onclick="showPoem('rimb-1')">Soleil et Chair (отрывок)</a>
+        <a href="#" class="dropdown-link" onclick="showPoem('bau-1'); return false;">Spleen («Quand le ciel bas et lourd…»)</a>
+        <a href="#" class="dropdown-link" onclick="showPoem('bau-2'); return false;">Chant d'automne (отрывок)</a>
+        <a href="#" class="dropdown-link" onclick="showPoem('bau-3'); return false;">L'Invitation au voyage</a>
       </div>
     </div>
 
     <div class="dropdown">
-      <button class="dropbtn" onclick="showPoem('hugo')">Victor Hugo</button>
+      <button class="dropbtn">Victor Hugo</button>
       <div class="dropdown-content">
-        <a href="#" class="dropdown-link" onclick="showPoem('hug-1')">Demain, dès l'aube</a>
+        <a href="#" class="dropdown-link" onclick="showPoem('hug-1'); return false;">Demain, dès l'aube</a>
+        <a href="#" class="dropdown-link" onclick="showPoem('hug-2'); return false;">Demain, quand le soleil se lèvera</a>
       </div>
     </div>
 
     <div class="dropdown">
-      <button class="dropbtn" onclick="showPoem('apollinaire')">Guillaume Apollinaire</button>
+      <button class="dropbtn">Arthur Rimbaud</button>
       <div class="dropdown-content">
-        <a href="#" class="dropdown-link" onclick="showPoem('apo-1')">Le Pont Mirabeau</a>
+        <a href="#" class="dropdown-link" onclick="showPoem('rimb-1'); return false;">Le Dormeur du val</a>
+        <a href="#" class="dropdown-link" onclick="showPoem('rimb-2'); return false;">Soleil et chair</a>
       </div>
     </div>
 
     <div class="dropdown">
-      <button class="dropbtn" onclick="showPoem('anon')">Poèmes Anonymes</button>
+      <button class="dropbtn">Guillaume Apollinaire</button>
       <div class="dropdown-content">
-        <a href="#" class="dropdown-link" onclick="showPoem('anon-1')">Petit Sapin</a>
-        <a href="#" class="dropdown-link" onclick="showPoem('anon-2')">La Neige de Noël</a>
+        <a href="#" class="dropdown-link" onclick="showPoem('apo-1'); return false;">Le Pont Mirabeau</a>
+        <a href="#" class="dropdown-link" onclick="showPoem('apo-2'); return false;">La Chanson du Mal-Aimé</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <button class="dropbtn">Chansons de Noël</button>
+      <div class="dropdown-content">
+        <a href="#" class="dropdown-link" onclick="showPoem('anon-1'); return false;">Mon beau sapin</a>
+        <a href="#" class="dropdown-link" onclick="showPoem('anon-2'); return false;">Il est né le divin enfant</a>
+        <a href="#" class="dropdown-link" onclick="showPoem('anon-3'); return false;">Les anges dans nos campagnes</a>
+        <a href="#" class="dropdown-link" onclick="showPoem('anon-4'); return false;">Entre le bœuf et l'âne gris</a>
+        <a href="#" class="dropdown-link" onclick="showPoem('anon-5'); return false;">Noël blanc (Adeste Fideles)</a>
+        <a href="#" class="dropdown-link" onclick="showPoem('anon-6'); return false;">Petit Papa Noël</a>
+        <a href="#" class="dropdown-link" onclick="showPoem('anon-7'); return false;">Vive le vent</a>
+        <a href="#" class="dropdown-link" onclick="showPoem('anon-8'); return false;">La Neige tombe lentement</a>
+        <a href="#" class="dropdown-link" onclick="showPoem('anon-9'); return false;">Noël à la maison</a>
+        <a href="#" class="dropdown-link" onclick="showPoem('anon-10'); return false;">Le Petit Renne</a>
+        <a href="#" class="dropdown-link" onclick="showPoem('anon-11'); return false;">La Guirlande d'or</a>
+        <a href="#" class="dropdown-link" onclick="showPoem('anon-12'); return false;">Joyeux Noël</a>
       </div>
     </div>
   </nav>
@@ -232,132 +256,432 @@
   <div class="poem-container">
     <h1>Poésie de Noël</h1>
 
-    <!-- Jacques Prévert 1 -->
+    <!-- Твой любимый стих (активен по умолчанию) -->
     <div id="prev-1" class="poem-block active">
       <div class="poem-title">Le Père Noël descend l’escalier</div>
-      <div class="poem-text">
-        Le Père Noël descend l’escalier très doucement,<br>
-        Pour ne pas réveiller les enfants qui dorment.<br>
-        <br>
-        Il pose sous le sapin des cadeaux tout doux,<br>
-        Des jouets silencieux et des livres tout neufs.<br>
-        <br>
-        Puis il sourit dans l’ombre, et sans faire de bruit,<br>
-        Il remonte vers le toit, vers la nuit et les étoiles.<br>
-        <br>
-        Parce que la magie, c’est aussi ça :<br>
-        Un secret partagé, sans jamais le dire à voix haute.
-      </div>
+      <div class="poem-text">Le Père Noël descend l’escalier très doucement,
+Pour ne pas réveiller les enfants qui dorment.
+Il pose sous le sapin des cadeaux tout doux,
+Des jouets silencieux et des livres tout neufs.
+
+Puis il sourit dans l’ombre, et sans faire de bruit,
+Il remonte vers le toit, vers la nuit et les étoiles.
+Parce que la magie, c’est aussi ça :
+Un secret partagé, sans jamais le dire à voix haute.</div>
       <div class="poem-author">— Jacques Prévert</div>
     </div>
 
-    <!-- Jacques Prévert 2 -->
     <div id="prev-2" class="poem-block">
-      <div class="poem-title">La Neige</div>
-      <div class="poem-text">
-        La neige tombe lentement sur la ville endormie,<br>
-        Recouvrant les toits, les rues et les souvenirs.<br>
-        <br>
-        C’est un silence blanc qui parle à l’âme oubliée,<br>
-        Un secret murmuré par le vent du soir.
-      </div>
+      <div class="poem-title">Les Feuilles mortes (отрывок)</div>
+      <div class="poem-text">Oh ! je voudrais tant que tu te souviennes
+Des jours heureux où nous étions amis.
+En ce temps-là, la vie était plus belle,
+Et le soleil plus brûlant qu'aujourd'hui.</div>
       <div class="poem-author">— Jacques Prévert</div>
     </div>
 
-    <!-- Paul Verlaine -->
+    <div id="prev-3" class="poem-block">
+      <div class="poem-title">Le Chat</div>
+      <div class="poem-text">Le chat noir se promène
+Dans le jardin silencieux.
+Il écoute les bruits de la nuit,
+Il sent le froid du ciel.</div>
+      <div class="poem-author">— Jacques Prévert</div>
+    </div>
+
     <div id="verl-1" class="poem-block">
-      <div class="poem-title">L'Hiver est venu</div>
-      <div class="poem-text">
-        L'hiver est venu, triste saison !<br>
-        Le vent souffle, le ciel est gris.<br>
-        <br>
-        Mais au fond du cœur, un doux frisson<br>
-        Me dit que l'amour est toujours ici.
-      </div>
+      <div class="poem-title">Chanson d'automne (отрывок)</div>
+      <div class="poem-text">Les sanglots longs
+Des violons
+De l'automne
+Blessent mon cœur
+D'une langueur
+Monotone.
+
+Et je m'en vais
+Au vent mauvais
+Qui m'emporte
+Deçà, delà,
+Pareil à la
+Feuille morte.</div>
       <div class="poem-author">— Paul Verlaine</div>
     </div>
 
-    <!-- Arthur Rimbaud -->
-    <div id="rimb-1" class="poem-block">
-      <div class="poem-title">Soleil et Chair (отрывок)</div>
-      <div class="poem-text">
-        Le soleil, c’est le grand ami des enfants,<br>
-        Il rit dans le ciel, il danse sur les toits.<br>
-        <br>
-        Même en hiver, quand la nuit vient tôt,<br>
-        Son souvenir garde le cœur chaud.
-      </div>
-      <div class="poem-author">— Arthur Rimbaud</div>
+    <div id="verl-2" class="poem-block">
+      <div class="poem-title">Il pleure dans mon cœur</div>
+      <div class="poem-text">Il pleure dans mon cœur
+Comme il pleut sur la ville ;
+Quelle est cette langueur
+Qui pénètre mon cœur ?
+
+Ô bruit doux de la pluie
+Par terre et sur les toits !
+Pour un cœur qui s'ennuie,
+Ô le chant de la pluie !</div>
+      <div class="poem-author">— Paul Verlaine</div>
     </div>
 
-    <!-- Victor Hugo -->
+    <div id="verl-3" class="poem-block">
+      <div class="poem-title">Le ciel est, par-dessus le toit</div>
+      <div class="poem-text">Le ciel est, par-dessus le toit,
+Si bleu, si calme !
+Un arbre, palmé sur le toit,
+Verse sa fleur rare.
+
+La cloche, dans le ciel qu'on voit,
+Doucement tinte.
+Un oiseau sur l'arbre qu'on voit
+Chante sa plainte.</div>
+      <div class="poem-author">— Paul Verlaine</div>
+    </div>
+
+    <div id="verl-4" class="poem-block">
+      <div class="poem-title">La lune blanche</div>
+      <div class="poem-text">La lune blanche
+Luit dans les bois ;
+De chaque branche
+Part une voix
+Sous la ramée...
+
+Ô bien-aimée.
+
+L'étang reflète,
+Profond miroir,
+La silhouette
+Du saule noir
+Où le vent pleure...
+
+Rêvons, c'est l'heure.
+
+Un immense et tendre
+Apaisement
+Semble descendre
+Du firmament
+Que l'astre irise...
+
+C'est l'heure exquise.</div>
+      <div class="poem-author">— Paul Verlaine</div>
+    </div>
+
+    <div id="verl-5" class="poem-block">
+      <div class="poem-title">Green</div>
+      <div class="poem-text">Voici des fruits, des fleurs, des feuilles et des branches,
+Et puis voici mon cœur, qui ne bat que pour vous.
+Ne déchirez pas tout avec vos deux mains blanches,
+Qu'à vos yeux clairs je livre en morceaux ces vers doux.</div>
+      <div class="poem-author">— Paul Verlaine</div>
+    </div>
+
+    <div id="verl-6" class="poem-block">
+      <div class="poem-title">Clair de lune</div>
+      <div class="poem-text">Votre âme est un paysage choisi
+Que vont charmant masques et bergamasques,
+Jouant du luth et dansant et quasi
+Tristes sous leurs déguisements fantasques.
+
+Tout en chantant sur le mode mineur
+L'amour vainqueur et la vie opportune,
+Ils n'ont pas l'air de croire à leur bonheur
+Et leur chanson se mêle au clair de lune.</div>
+      <div class="poem-author">— Paul Verlaine</div>
+    </div>
+
+    <div id="bau-1" class="poem-block">
+      <div class="poem-title">Spleen («Quand le ciel bas et lourd…»)</div>
+      <div class="poem-text">Quand le ciel bas et lourd pèse la terre comme un couvercle
+Sur l'esprit gémissant en proie aux soucis longs,
+Et que de l'horizon embrassant tout le cercle
+Il nous verse un jour noir plus sombre que les nuits ;
+
+Quand la terre est changée en un cachot humide,
+Où l'Espérance, comme une chauve-souris,
+S'en va battant les murs de son aile timide
+Et se cognant la tête à des plafonds pourris ;</div>
+      <div class="poem-author">— Charles Baudelaire</div>
+    </div>
+
+    <div id="bau-2" class="poem-block">
+      <div class="poem-title">Chant d'automne (отрывок)</div>
+      <div class="poem-text">Bientôt nous plongerons dans les froides ténèbres ;
+Adieu, vive clarté de nos étés trop courts !
+J'entends déjà tomber avec des chocs funèbres
+Le bois retentissant sur le pavé des cours.</div>
+      <div class="poem-author">— Charles Baudelaire</div>
+    </div>
+
+    <div id="bau-3" class="poem-block">
+      <div class="poem-title">L'Invitation au voyage</div>
+      <div class="poem-text">Mon enfant, ma sœur,
+Songe à la douceur
+D'aller là-bas vivre ensemble !
+Aimer à loisir,
+Aimer et mourir
+Au pays qui te ressemble !
+
+Les soleils mouillés
+De ces ciels brouillés
+Pour mon esprit ont les charmes
+Si mystérieux
+De tes traîtres yeux,
+Brillant à travers leurs larmes.</div>
+      <div class="poem-author">— Charles Baudelaire</div>
+    </div>
+
     <div id="hug-1" class="poem-block">
       <div class="poem-title">Demain, dès l'aube</div>
-      <div class="poem-text">
-        Demain, dès l'aube, à l'heure où blanchit la campagne,<br>
-        J'irai dans la forêt verte voir fleurir le printemps.<br>
-        <br>
-        Je ne regarderai ni l'or du soir qui tombe,<br>
-        Ni les voiles au loin descendant vers Harfleur.
-      </div>
+      <div class="poem-text">Demain, dès l'aube, à l'heure où blanchit la campagne,
+Je partirai. Vois-tu, je sais que tu m'attends.
+J'irai par la forêt, j'irai par la montagne.
+Je ne puis demeurer loin de toi plus longtemps.
+
+Je marcherai les yeux fixés sur mes pensées,
+Sans rien voir au dehors, sans entendre aucun bruit,
+Seul, inconnu, le dos courbé, les mains croisées,
+Triste, et le jour pour moi sera comme la nuit.
+
+Je ne regarderai ni l'or du soir qui tombe,
+Ni les voiles au loin descendant vers Harfleur,
+Et, quand j'arriverai, je mettrai sur ta tombe
+Un bouquet de houx vert et de bruyère en fleur.</div>
       <div class="poem-author">— Victor Hugo</div>
     </div>
 
-    <!-- Guillaume Apollinaire -->
+    <div id="hug-2" class="poem-block">
+      <div class="poem-title">Demain, quand le soleil se lèvera</div>
+      <div class="poem-text">Demain, quand le soleil se lèvera sur la ville,
+Je serai déjà loin, marchant vers l'inconnu.
+Le vent chantera dans les arbres désolés,
+Et la pluie lavera les traces de mes pas.</div>
+      <div class="poem-author">— Victor Hugo</div>
+    </div>
+
+    <div id="rimb-1" class="poem-block">
+      <div class="poem-title">Le Dormeur du val</div>
+      <div class="poem-text">C'est un trou de verdure où chante une rivière,
+Accrochant follement aux herbes des haillons
+D'argent ; où le soleil, de la montagne fière,
+Luit : c'est un petit val qui mousse de rayons.
+
+Un soldat jeune, bouche ouverte, tête nue,
+Et la nuque baignée dans le frais cresson bleu,
+Dort ; il est étendu dans l'herbe, sous la nue,
+Pâle dans son lit vert où la lumière pleut.
+
+Les pieds dans les glaïeuls, il dort. Souriant comme
+Sourirait un enfant malade, il fait un somme :
+Nature, berce-le chaudement : il a froid.
+
+Les parfums ne font pas frissonner sa narine ;
+Il dort dans le soleil, la main sur sa poitrine,
+Tranquille. Il a deux trous rouges au côté droit.</div>
+      <div class="poem-author">— Arthur Rimbaud</div>
+    </div>
+
+    <div id="rimb-2" class="poem-block">
+      <div class="poem-title">Soleil et chair</div>
+      <div class="poem-text">Soleil et chair ! Soleil et chair !
+L'été m'a donné des tas de fleurs,
+J'en ai jeté dans l'eau des mers,
+J'en ai jeté dans l'air des cieux.
+
+Soleil et chair ! Soleil et chair !
+Je suis un être ébloui,
+Qui porte en lui le monde entier,
+Et qui ne sait où il va.</div>
+      <div class="poem-author">— Arthur Rimbaud</div>
+    </div>
+
     <div id="apo-1" class="poem-block">
       <div class="poem-title">Le Pont Mirabeau</div>
-      <div class="poem-text">
-        Sous le pont Mirabeau coule la Seine<br>
-        Et nos amours<br>
-        <br>
-        Faut-il qu'il m'en souvienne<br>
-        La joie venait toujours après la peine.
-      </div>
+      <div class="poem-text">Sous le pont Mirabeau coule la Seine
+Et nos amours
+Faut-il qu'il m'en souvienne
+La joie venait toujours après la peine
+
+Mains dans les mains restons face à face
+Tandis que sous
+Le pont de nos bras passe
+Éternels regards l'onde si lasse
+
+Vienne la nuit sonne l'heure
+Les jours s'en vont je demeure</div>
       <div class="poem-author">— Guillaume Apollinaire</div>
     </div>
 
-    <!-- Anonyme 1 -->
-    <div id="anon-1" class="poem-block">
-      <div class="poem-title">Petit Sapin</div>
-      <div class="poem-text">
-        Dans le jardin, un petit sapin<br>
-        Attend Noël avec entrain.<br>
-        <br>
-        On met des boules sur ses branches,<br>
-        Des guirlandes rouges et blanches.<br>
-        <br>
-        Une étoile brille tout en haut,<br>
-        Et mille lumières sur ses rameaux.
-      </div>
-      <div class="poem-author">— Anonyme</div>
+    <div id="apo-2" class="poem-block">
+      <div class="poem-title">La Chanson du Mal-Aimé</div>
+      <div class="poem-text">Voie lactée ô sœur lumineuse
+Des blancs ruisseaux de Chanaan
+Des corps blancs des amoureuses
+Nageurs morts suivrons-nous d'ahans
+Ton courant vers d'autres canaux</div>
+      <div class="poem-author">— Guillaume Apollinaire</div>
     </div>
 
-    <!-- Anonyme 2 -->
+    <div id="anon-1" class="poem-block">
+      <div class="poem-title">Mon beau sapin</div>
+      <div class="poem-text">Mon beau sapin, roi des forêts,
+Que j'aime ta verdure !
+Quand, par l'hiver, bois et guérets
+Sont dépouillés de leurs attraits,
+Mon beau sapin, roi des forêts,
+Tu gardes ta parure.</div>
+      <div class="poem-author">— Chanson de Noël traditionnelle</div>
+    </div>
+
     <div id="anon-2" class="poem-block">
-      <div class="poem-title">La Neige de Noël</div>
-      <div class="poem-text">
-        La neige tombe sur les toits,<br>
-        Tout devient blanc autour de moi.<br>
-        <br>
-        Je mets mes bottes et mon bonnet,<br>
-        Et je sors jouer dans le jardin.<br>
-        <br>
-        Je fais un bonhomme tout blanc,<br>
-        Avec un nez orange et des gants !
-      </div>
-      <div class="poem-author">— Anonyme</div>
+      <div class="poem-title">Il est né le divin enfant</div>
+      <div class="poem-text">Il est né le divin enfant,
+Jouez hautbois, résonnez musettes !
+Il est né le divin enfant,
+Chantons tous son avènement !
+
+Depuis plus de quatre mille ans,
+Nous le promettaient les prophètes.
+Depuis plus de quatre mille ans,
+Nous attendions ce heureux temps.</div>
+      <div class="poem-author">— Chanson de Noël traditionnelle</div>
+    </div>
+
+    <div id="anon-3" class="poem-block">
+      <div class="poem-title">Les anges dans nos campagnes</div>
+      <div class="poem-text">Les anges dans nos campagnes
+Ont chanté l'hymne des cieux,
+Et le doux chant des montagnes
+Rappelle aux hommes un Dieu.
+
+Gloria, Gloria in excelsis Deo !</div>
+      <div class="poem-author">— Chanson de Noël traditionnelle</div>
+    </div>
+
+    <div id="anon-4" class="poem-block">
+      <div class="poem-title">Entre le bœuf et l'âne gris</div>
+      <div class="poem-text">Entre le bœuf et l'âne gris,
+Dort, dort, dort le petit fils.
+Mille anges divins, mille séraphins
+Volent à l'entour de ce grand Dieu d'amour.</div>
+      <div class="poem-author">— Chanson de Noël traditionnelle</div>
+    </div>
+
+    <div id="anon-5" class="poem-block">
+      <div class="poem-title">Noël blanc (Adeste Fideles)</div>
+      <div class="poem-text">Adeste fideles, laeti triumphantes,
+Venite, venite in Bethlehem.
+Natum videte, Regem angelorum.
+
+Venite adoremus,
+Venite adoremus,
+Venite adoremus Dominum.</div>
+      <div class="poem-author">— Chanson de Noël traditionnelle</div>
+    </div>
+
+    <div id="anon-6" class="poem-block">
+      <div class="poem-title">Petit Papa Noël</div>
+      <div class="poem-text">Petit Papa Noël, quand tu descendras du ciel,
+Avec des jouets par milliers...
+Petit Papa Noël, quand tu descendras du ciel,
+N'oublie pas mon petit soulier !
+
+Mais avant de partir, il faudra que tu m'aies dit
+Si tu as été gentil ?
+Mais avant de partir, il faudra que tu m'aies dit
+Si les livres sont pour moi ?</div>
+      <div class="poem-author">— Chanson de Noël traditionnelle</div>
+    </div>
+
+    <div id="anon-7" class="poem-block">
+      <div class="poem-title">Vive le vent</div>
+      <div class="poem-text">Vive le vent, vive le vent, vive le vent d'hiver
+Qui s'en va sifflant, soufflant dans les grands sapins verts...
+Oh ! vive le temps, vive le temps, vive le temps d'hiver
+Belle neige blanche, il neige, il neige sur la terre.</div>
+      <div class="poem-author">— Chanson de Noël traditionnelle</div>
+    </div>
+
+    <div id="anon-8" class="poem-block">
+      <div class="poem-title">La Neige tombe lentement</div>
+      <div class="poem-text">La neige tombe lentement sur la ville endormie,
+Recouvrant les toits et les rues de silence.
+Le monde est blanc, pur et calme, comme une prière,
+Qui monte vers le ciel dans la nuit étoilée.</div>
+      <div class="poem-author">— Chanson de Noël traditionnelle</div>
+    </div>
+
+    <div id="anon-9" class="poem-block">
+      <div class="poem-title">Noël à la maison</div>
+      <div class="poem-text">Noël à la maison, le sapin est allumé,
+Les bougies scintillent, le foyer est chaud.
+On entend le rire des enfants heureux,
+Et le père Noël arrive au pas de course.</div>
+      <div class="poem-author">— Chanson de Noël traditionnelle</div>
+    </div>
+
+    <div id="anon-10" class="poem-block">
+      <div class="poem-title">Le Petit Renne</div>
+      <div class="poem-text">Le petit renne court dans la neige profonde,
+Ses sabots laissent des traces sur le chemin.
+Il cherche le père Noël dans la nuit froide,
+Pour l'aider à porter les cadeaux aux enfants.</div>
+      <div class="poem-author">— Chanson de Noël traditionnelle</div>
+    </div>
+
+    <div id="anon-11" class="poem-block">
+      <div class="poem-title">La Guirlande d'or</div>
+      <div class="poem-text">La guirlande d'or brille sur le sapin vert,
+Les boules de verre reflètent la lumière.
+C'est le temps des rêves et des souhaits sincères,
+Le temps où le cœur s'ouvre à la magie du moment.</div>
+      <div class="poem-author">— Chanson de Noël traditionnelle</div>
+    </div>
+
+    <div id="anon-12" class="poem-block">
+      <div class="poem-title">Joyeux Noël</div>
+      <div class="poem-text">Joyeux Noël à tous, à chaque famille,
+Que la paix et l'amour remplissent vos cœurs.
+Que la lumière de cette nuit étoilée
+Vous guide vers des jours plus beaux et plus doux.</div>
+      <div class="poem-author">— Chanson de Noël traditionnelle</div>
     </div>
   </div>
 
   <script>
-    function showPoem(id) {
-      const poems = document.querySelectorAll('.poem-block');
-      poems.forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.dropbtn').forEach(function(btn) {
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const current = this.parentElement;
+        const wasOpen = current.classList.contains('open');
 
+        document.querySelectorAll('.dropdown.open').forEach(function(d) {
+          d.classList.remove('open');
+        });
+        document.querySelectorAll('.dropbtn.active').forEach(function(b) {
+          b.classList.remove('active');
+        });
+
+        if (!wasOpen) {
+          current.classList.add('open');
+          btn.classList.add('active');
+        }
+      });
+    });
+
+    document.addEventListener('click', function() {
+      document.querySelectorAll('.dropdown.open').forEach(function(d) {
+        d.classList.remove('open');
+      });
+      document.querySelectorAll('.dropbtn.active').forEach(function(b) {
+        b.classList.remove('active');
+      });
+    });
+
+    function showPoem(id) {
+      document.querySelectorAll('.poem-block').forEach(function(p) {
+        p.classList.remove('active');
+      });
       const target = document.getElementById(id);
       if (target) {
         target.classList.add('active');
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     }
   </script>
